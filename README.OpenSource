@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "snappy-java",
+        "License": " Apache License 2.0 ",
+        "License File": " LICENSE ",
+        "Version Number": " 1.1.10.7 ",
+        "Owner": "xerial"
+        "Upstream URL": "https://github.com/xerial/snappy-java",
+        "Description": " snappy-java is a Java port of the snappy, a fast C++ compresser/decompresser developed by Google. "
+    }
+]
