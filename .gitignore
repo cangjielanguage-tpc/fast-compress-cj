@@ -5,6 +5,7 @@
 /ci_lib/
 /test_temp/
 /ci_test/
+/lib/
 /module-resolve.json
 log/
 tmp/
