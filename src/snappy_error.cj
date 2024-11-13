@@ -1,8 +1,8 @@
 /*
- * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2024. All rights reserved.
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy4cj
+package snappy
 
 public open class SnappyError <: Exception {
     public let errorCode: SnappyErrorCode
@@ -26,7 +26,7 @@ public open class SnappyError <: Exception {
         return "[${errorCode.name}] ${super.message}"
     }
 
-    public func toString() {
-        return "SnappyError: ${getMessage()}"
+    public override func getClassName(): String {
+        return "SnappyError"
     }
 }

@@ -9,7 +9,7 @@
   compile-option = "-O2"
   description = "nothing here"
   link-option = ""
-  name = "snappy4cj"
+  name = "snappy"
   output-type = "dynamic"
   override-compile-option = ""
   src-dir = ""
