@@ -2,7 +2,7 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy
+package snappy4cj
 
 foreign {
     func bitshuffleBitShuffle(input: CPointer<UInt8>, inputOffset: UIntNative, typeSize: UIntNative, length: UIntNative,

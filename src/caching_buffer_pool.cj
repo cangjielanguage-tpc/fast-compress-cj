@@ -2,9 +2,10 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy
+package snappy4cj
 
 import std.io.ByteBuffer
+import std.io.IOException
 import std.collection.concurrent.ConcurrentHashMap
 import std.collection.concurrent.BlockingQueue
 
@@ -41,7 +42,7 @@ public open class CachingBufferPool <: BufferPool {
     private static func getOrCreate<E>(size: Int32, map: ConcurrentHashMap<Int32, BlockingQueue<ByteBuffer>>,
         creator: CachingBufferPool_IntFunction<E>): E {
         if (!(size > 0)) {
-            throw Exception()
+            throw IOException("buffer size < 0")
         }
         let adjustedSize = adjustSize(size)
         optimisticGetEntry(adjustedSize, map)
@@ -50,7 +51,7 @@ public open class CachingBufferPool <: BufferPool {
 
     static func adjustSize(size: Int32): Int32 {
         if (!(size > 0)) {
-            throw Exception()
+            throw IllegalArgumentException("size < 0")
         }
         match (Int32.numberOfLeadingZeros(size)) {
             case 1 | 2 => return if (size <= 1610612736) {
