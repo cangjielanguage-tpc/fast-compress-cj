@@ -2,7 +2,7 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy
+package snappy4cj
 
 public class SnappyErrorCode <: Enum<SnappyErrorCode> {
     public static let UNKNOWN = SnappyErrorCode("UNKNOWN", 0, 0)

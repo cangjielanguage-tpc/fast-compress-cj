@@ -2,8 +2,9 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy
+package snappy4cj
 
+import std.io.IOException
 
 public open class BitShuffle {
 
@@ -31,7 +32,7 @@ public open class BitShuffle {
         }
         let numProcessed = BitShuffleNative.shuffle(input, uPos, typeSize, uLen, shuffled, 0)
         if (!(numProcessed == Int64(uLen))) {
-            throw Exception()
+            throw IOException("shuffle failed")
         }
         //shuffled.limit(shuffled.position() + numProcessed)
         return numProcessed
@@ -51,7 +52,7 @@ public open class BitShuffle {
         let output = Array<UInt8>(Int64(Int32(input.size) * 2)) { _ => 0 }
         let numProcessed = BitShuffleNative.shuffle(input, 0, 2, UIntNative(input.size) * 2, output, 0)
         if (!(numProcessed == (input.size) * 2)) {
-            throw Exception()
+            throw IOException("shuffle failed")
         }
         return output
     }
@@ -70,7 +71,7 @@ public open class BitShuffle {
         let output = Array<UInt8>(Int64(Int32(input.size) * 4)) { _ => 0 }
         let numProcessed = BitShuffleNative.shuffle(input, 0, 4, UIntNative(input.size) * 4, output, 0)
         if (!(numProcessed == (input.size) * 4)) {
-            throw Exception()
+            throw IOException("shuffle failed")
         }
         return output
     }
@@ -89,7 +90,7 @@ public open class BitShuffle {
         let output = Array<UInt8>(Int64(Int32(input.size) * 8)) { _ => 0 }
         let numProcessed = BitShuffleNative.shuffle(input, 0, 8, UIntNative(input.size) * 8, output, 0)
         if (!(numProcessed == (input.size) * 8)) {
-            throw Exception()
+            throw IOException("shuffle failed")
         }
         return output
     }
@@ -108,7 +109,7 @@ public open class BitShuffle {
         let output = Array<UInt8>(Int64(Int32(input.size) * 4)) { _ => 0 }
         let numProcessed = BitShuffleNative.shuffle(input, 0, 4, UIntNative(input.size) * 4, output, 0)
         if (!(numProcessed == (input.size) * 4)) {
-            throw Exception()
+            throw IOException("shuffle failed")
         }
         return output
     }
@@ -127,7 +128,7 @@ public open class BitShuffle {
         let output = Array<UInt8>(Int64(Int32(input.size) * 8)) { _ => 0 }
         let numProcessed = BitShuffleNative.shuffle(input, 0, 8, UIntNative(input.size) * 8, output, 0)
         if (!(numProcessed == (input.size) * 8)) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         return output
     }
@@ -156,7 +157,7 @@ public open class BitShuffle {
         }
         let numProcessed = BitShuffleNative.unshuffle(shuffled, uPos, typeSize, uLen, output, 0)
         if (!(numProcessed == Int64(uLen))) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         //shuffled.limit(shuffled.position() + numProcessed)
         return numProcessed
@@ -173,7 +174,7 @@ public open class BitShuffle {
         let output = Array<Int16>(Int64(Int32(input.size) / 2)) { _ => 0 }
         let numProcessed = BitShuffleNative.unshuffle(input, 0, 2, UIntNative(input.size), output, 0)
         if (!(numProcessed == (input.size))) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         return output
     }
@@ -189,7 +190,7 @@ public open class BitShuffle {
         let output = Array<Int32>(Int64(Int32(input.size) / 4)) { _ => 0 }
         let numProcessed = BitShuffleNative.unshuffle(input, 0, 4, UIntNative(input.size), output, 0)
         if (!(numProcessed == (input.size))) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         return output
     }
@@ -205,7 +206,7 @@ public open class BitShuffle {
         let output = Array<Int64>(Int64(Int32(input.size) / 8)) { _ => 0 }
         let numProcessed = BitShuffleNative.unshuffle(input, 0, 8, UIntNative(input.size), output, 0)
         if (!(numProcessed == (input.size))) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         return output
     }
@@ -221,7 +222,7 @@ public open class BitShuffle {
         let output = Array<Float32>(Int64(Int32(input.size) / 4)) { _ => 0.0 }
         let numProcessed = BitShuffleNative.unshuffle(input, 0, 4, UIntNative(input.size), output, 0)
         if (!(numProcessed == (input.size))) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         return output
     }
@@ -237,7 +238,7 @@ public open class BitShuffle {
         let output = Array<Float64>(Int64(Int32(input.size) / 8)) { _ => 0.0 }
         let numProcessed = BitShuffleNative.unshuffle(input, 0, 8, UIntNative(input.size), output, 0)
         if (!(numProcessed == (input.size))) {
-            throw Exception()
+            throw IOException("unshuffle failed")
         }
         return output
     }

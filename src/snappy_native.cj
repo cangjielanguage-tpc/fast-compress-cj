@@ -2,7 +2,7 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy
+package snappy4cj
 
 import std.io.IOException
 
@@ -778,6 +778,7 @@ public class SnappyNative {
     }
 
     func throw_error(errorCode: Int32): Unit {
-        throw Exception("${SnappyErrorCode.getErrorMessage(errorCode)}(${errorCode})")
+        throw SnappyError(SnappyErrorCode.getErrorCode(errorCode),
+            "${SnappyErrorCode.getErrorMessage(errorCode)}(${errorCode})")
     }
 }

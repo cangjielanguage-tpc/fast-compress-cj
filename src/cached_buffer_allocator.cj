@@ -2,7 +2,7 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package snappy
+package snappy4cj
 
 import std.collection.HashMap
 import std.sync.*
@@ -65,7 +65,7 @@ public open class CachedBufferAllocator <: BufferAllocator {
 
     private let GeneratedLockObject = Monitor()
 
-    public func getMonitor(): Monitor {
+    private func getMonitor(): Monitor {
         return GeneratedLockObject
     }
 
