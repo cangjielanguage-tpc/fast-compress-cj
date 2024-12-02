@@ -169,9 +169,10 @@ public class SnappyFramedInputStream <: InputStream {
             allocateBuffersBasedOnSize(frameMetaData.length)
         }
         input.clear()
-        input.write(rbc.bytes())
-        let actualRead = Int32(rbc.bytes().size)
-        if (actualRead != frameMetaData.length) {
+        var temp = Array<Byte>(Int64(frameMetaData.length)) { _=> 0}
+        let actualRead = rbc.read(temp)
+        input.write(temp)
+        if (actualRead != Int64(frameMetaData.length)) {
             throw IOException("unexpectd EOF when reading frame")
         }
         let frameData = getFrameData(input.bytes())
@@ -187,6 +188,7 @@ public class SnappyFramedInputStream <: InputStream {
             buffer.write(uncompressedDirect[..Int64(valid)])
             this.position = 0
         } else {
+            buffer.clear()
             this.position = 0
             this.valid = Int32(input.length) - frameData.offset
             buffer.write(input.bytes()[Int64(frameData.offset)..])

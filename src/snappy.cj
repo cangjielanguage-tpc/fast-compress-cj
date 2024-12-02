@@ -90,7 +90,7 @@ public open class Snappy {
      */
     public static func compress(input: Array<Rune>): Array<UInt8> {
         try {
-            let byteSize: Int32 = Int32(input.size) * 2
+            let byteSize: Int32 = Int32(input.size)
             return rawCompress(input, UIntNative(byteSize))
         } catch (e: OverflowException) {
             throw SnappyError(SnappyErrorCode.TOO_LARGE_INPUT, "input array size is too large: ${input.size}")
@@ -264,9 +264,9 @@ public open class Snappy {
     }
 
     public static func rawCompress(data: Array<Rune>, byteSize: UIntNative): Array<UInt8> {
-        var arr = String(data).toArray()
-        let buf = Array<UInt8>(Int64(Snappy.maxCompressedLength(byteSize))) {_ => 0}
-        let compressedByteSize = SnappyNative.rawCompress(arr, 0, byteSize, buf, 0)
+        var arr = String(data[0..Int64(byteSize)]).toArray()
+        let buf = Array<UInt8>(Int64(Snappy.maxCompressedLength(UIntNative(arr.size)))) {_ => 0}
+        let compressedByteSize = SnappyNative.rawCompress(arr, 0, UIntNative(arr.size), buf, 0)
         let result = Array<UInt8>(Int64(compressedByteSize)) {_ => 0}
         buf.copyTo(result, 0, 0, compressedByteSize)
         return result

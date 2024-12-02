@@ -48,6 +48,45 @@ snappy4cj 是谷歌开发的快速 C++ 压缩/解压程序 [snappy](https://gith
 
 ### 编译（win/linux）
 
+1. 编译snappy依赖：
+```shell
+git clone https://github.com/google/snappy.git
+cd snappy
+git checkout 1.1.10
+git submodule update --init --recursive
+mkdir build
+cd build
+cmake -DBUILD_SHARED_LIBS=ON ..
+make
+cp ./libsnappy.so ../../lib/libsnappy.so
+cp ./libsnappy.so.1 ../../lib/libsnappy.so.1
+cp ./libsnappy.so.1.2.1 ../../lib/libsnappy.so.1.2.1
+cp ../snappy.h ../../lib/snappy.h
+cp ./snappy-stubs-public.h ../../lib/snappy-stubs-public.h
+```
+
+2. 编译shuffle依赖：
+```shell
+git clone https://github.com/kiyo-masui/bitshuffle.git
+cd bitshuffle
+git checkout 0.3.4
+cd src
+gcc -fPIC -shared -o libbitshuffle.so bitshuffle_core.c bitshuffle.c iochain.c -I../lz4 -O3 -lm
+cp ./libbitshuffle.so  ../../lib/libbitshuffle.so
+cp bitshuffle.h ../../lib/bitshuffle.h
+cp bitshuffle_core.h ../../lib/bitshuffle_core.h
+cd ../lz4
+gcc -fPIC -shared -o liblz4.so lz4.c -O3 -lm
+cp ./liblz4.so ../../lib/liblz4.so
+```
+
+3. 编译本地代码依赖：
+```shell
+g++ -shared -o ./libnative.so ./include/native.cc -L./lib -lsnappy -lbitshuffle -l lz4 -I./lib -fPIC
+mv ./libnative.so ./lib/libnative.so
+```
+
+4. 编译snappy4cj
 ```shell
 cjpm build
 ```
