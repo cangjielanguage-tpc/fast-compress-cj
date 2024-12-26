@@ -1077,9 +1077,9 @@ public open class SnappyError <: Exception {
     
     /*
      * 获取异常类名
-     * 返回值 String - 返回“SnappyIOException”
+     * 返回值 String - 返回“SnappyError”
      */
-    public func getClassName()
+    public func getClassName(): String
 }
 
 public class SnappyErrorCode <: Enum<SnappyErrorCode> {

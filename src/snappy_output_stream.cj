@@ -45,6 +45,9 @@ public open class SnappyOutputStream <: OutputStream {
 
     public init(out: OutputStream, blockSize: Int64, bufferAllocatorFactory: BufferAllocatorFactory) {
         this.out = out
+        if (blockSize < 0) {
+            throw IllegalArgumentException("blockSize shoudle bigger than 0")
+        }
         this.blockSize = max(MIN_BLOCK_SIZE, blockSize)
         if (this.blockSize > MAX_BLOCK_SIZE) {
             throw IllegalArgumentException("Provided chunk size ${this.blockSize} larger than max ${MAX_BLOCK_SIZE}")
@@ -64,6 +67,9 @@ public open class SnappyOutputStream <: OutputStream {
     public func write(b: Array<UInt8>, byteOffset: Int64, byteLength: Int64): Unit {
         if (closed) {
             throw IOException("Stream is closed")
+        }
+        if ((byteOffset + byteLength) > b.size) {
+            throw IllegalArgumentException("write length bigger than source array length")
         }
         var cursor = 0
         while (cursor < byteLength) {
@@ -97,10 +103,16 @@ public open class SnappyOutputStream <: OutputStream {
         if (closed) {
             throw IOException("Stream is closed")
         }
+        if ((byteOffset / 8 + byteLength / 8) > array.size) {
+            throw IllegalArgumentException("write length bigger than source array length")
+        }
         var cursor: Int64 = 0
         while (cursor < byteLength) {
             let readLen = min(byteLength - cursor, Int64(blockSize - inputCursor))
             if (readLen > 0) {
+                if (byteOffset + cursor < 0) {
+                    throw IndexOutOfBoundsException("Array negative index access")
+                }
                 SnappyNative.arrayCopyF64(array, UIntNative(byteOffset + cursor), UIntNative(readLen), inputBuffer,
                     UIntNative(inputCursor))
                 inputCursor += Int64(readLen)
@@ -125,10 +137,16 @@ public open class SnappyOutputStream <: OutputStream {
         if (closed) {
             throw IOException("Stream is closed")
         }
+        if ((byteOffset / 4 + byteLength / 4) > array.size) {
+            throw IllegalArgumentException("write length bigger than source array length")
+        }
         var cursor: Int64 = 0
         while (cursor < byteLength) {
             let readLen = min(byteLength - cursor, Int64(blockSize - inputCursor))
             if (readLen > 0) {
+                if (byteOffset + cursor < 0) {
+                    throw IndexOutOfBoundsException("Array negative index access")
+                }
                 SnappyNative.arrayCopyF32(array, UIntNative(byteOffset + cursor), UIntNative(readLen), inputBuffer,
                     UIntNative(inputCursor))
                 inputCursor += Int64(readLen)
@@ -153,10 +171,16 @@ public open class SnappyOutputStream <: OutputStream {
         if (closed) {
             throw IOException("Stream is closed")
         }
+        if ((byteOffset / 8 + byteLength / 8) > array.size) {
+            throw IllegalArgumentException("write length bigger than source array length")
+        }
         var cursor: Int64 = 0
         while (cursor < byteLength) {
             let readLen = min(byteLength - cursor, Int64(blockSize - inputCursor))
             if (readLen > 0) {
+                if (byteOffset + cursor < 0) {
+                    throw IndexOutOfBoundsException("Array negative index access")
+                }
                 SnappyNative.arrayCopyI64(array, UIntNative(byteOffset + cursor), UIntNative(readLen), inputBuffer,
                     UIntNative(inputCursor))
                 inputCursor += Int64(readLen)
@@ -181,10 +205,16 @@ public open class SnappyOutputStream <: OutputStream {
         if (closed) {
             throw IOException("Stream is closed")
         }
+        if ((byteOffset / 4 + byteLength / 4) > array.size) {
+            throw IllegalArgumentException("write length bigger than source array length")
+        }
         var cursor: Int64 = 0
         while (cursor < byteLength) {
             let readLen = min(byteLength - cursor, Int64(blockSize - inputCursor))
             if (readLen > 0) {
+                if (byteOffset + cursor < 0) {
+                    throw IndexOutOfBoundsException("Array negative index access")
+                }
                 SnappyNative.arrayCopyI32(array, UIntNative(byteOffset + cursor), UIntNative(readLen), inputBuffer,
                     UIntNative(inputCursor))
                 inputCursor += Int64(readLen)
@@ -209,10 +239,16 @@ public open class SnappyOutputStream <: OutputStream {
         if (closed) {
             throw IOException("Stream is closed")
         }
+        if ((byteOffset / 2 + byteLength / 2) > array.size) {
+            throw IllegalArgumentException("write length bigger than source array length")
+        }
         var cursor: Int64 = 0
         while (cursor < byteLength) {
             let readLen = min(byteLength - cursor, Int64(blockSize - inputCursor))
             if (readLen > 0) {
+                if (byteOffset + cursor < 0) {
+                    throw IndexOutOfBoundsException("Array negative index access")
+                }
                 SnappyNative.arrayCopyI16(array, UIntNative(byteOffset + cursor), UIntNative(readLen), inputBuffer,
                     UIntNative(inputCursor))
                 inputCursor += Int64(readLen)
@@ -225,6 +261,7 @@ public open class SnappyOutputStream <: OutputStream {
         }
     }
 
+    @OverflowWrapping
     public func write(b: Int32): Unit {
         if (closed) {
             throw IOException("Stream is closed")

@@ -210,7 +210,7 @@ public class SnappyInputStream <: InputStream {
                 }
             }
             let bytesToWrite = min(uncompressedLimit - uncompressedCursor, byteLength - writtenBytes)
-            SnappyNative.arrayCopyI64_2(uncompressed, UIntNative(uncompressedCursor), UIntNative(bytesToWrite), array, UIntNative(byteOffset + writtenBytes))
+            SnappyNative.arrayCopyI64_2(uncompressed, UIntNative(uncompressedCursor), UIntNative(bytesToWrite), array, UIntNative(byteOffset + writtenBytes)/8)
             writtenBytes += bytesToWrite
             uncompressedCursor += bytesToWrite
         }

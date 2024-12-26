@@ -79,6 +79,7 @@ public class SnappyFramedOutputStream <: OutputStream {
         return !closed
     }
 
+    @OverflowWrapping
     public func write(b: Int32): Unit {
         if (closed) {
             throw IOException("Stream is closed")
