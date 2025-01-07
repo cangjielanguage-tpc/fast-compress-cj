@@ -1,8 +1,8 @@
-# snappy4cj 库
+# fast-compress-cj 库
 
 ### 介绍
 
-snappy4cj 是谷歌开发的快速 C++ 压缩/解压程序 [snappy](https://github.com/google/snappy) 的 Cangjie 移植版本。
+fast-compress-cj 是谷歌开发的快速 C++ 压缩/解压程序 [snappy](https://github.com/google/snappy) 的 Cangjie 移植版本。
 
 ### 1 snappy算法压缩解压
 
