@@ -41,7 +41,7 @@ public open class CachedBufferAllocator <: BufferAllocator {
             }
             if (result.isNone()) {
                 result = CachedBufferAllocator(bufferSize)
-                queueTable.put(bufferSize, (result.getOrThrow()))
+                queueTable.add(bufferSize, (result.getOrThrow()))
             }
             return result.getOrThrow()
         }
