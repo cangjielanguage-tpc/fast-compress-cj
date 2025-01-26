@@ -47,7 +47,7 @@ public class SnappyInputStreamTest {
     public func read(): Unit {
         let compressedBuf = ByteBuffer()
         let snappyOut = SnappyOutputStream(compressedBuf)
-        let orig = readToEnd(File("./alice29.txt", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./alice29.txt", OpenMode.Read))
         snappyOut.write(orig)
         snappyOut.close()
         let compressed: Array<UInt8> = compressedBuf.bytes()
@@ -59,7 +59,7 @@ public class SnappyInputStreamTest {
 
     @TestCase
     public func readBlockCompressedData(): Unit {
-        let orig = readToEnd(File("./alice29.txt", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./alice29.txt", OpenMode.Read))
         let compressed = Snappy.compress(orig)
         let input = SnappyInputStream(ByteBuffer(compressed))
         let uncompressed = readFully(input)
@@ -69,7 +69,7 @@ public class SnappyInputStreamTest {
 
     @TestCase
     public func biteWiseRead(): Unit {
-        let orig = readToEnd(File("./paper6", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./paper6", OpenMode.Read))
         let compressed = Snappy.compress(orig)
         let input = SnappyInputStream(ByteBuffer(compressed))
         let uncompressed = byteWiseReadFully(input)
@@ -79,7 +79,7 @@ public class SnappyInputStreamTest {
 
     @TestCase
     public func available(): Unit {
-        let orig = readToEnd(File("./paper6", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./paper6", OpenMode.Read))
 
         let compressed = Snappy.compress(orig)
         let input = SnappyInputStream(ByteBuffer(compressed))
@@ -111,7 +111,7 @@ public class SnappyInputStreamTest {
     public static func compressResource(resourcePath: String): Array<UInt8> {
         let compressedBuf = ByteBuffer()
         let snappyOut = SnappyOutputStream(compressedBuf)
-        let orig = readToEnd(File(resourcePath, OpenOption.Open(true, false)))
+        let orig = readToEnd(File(resourcePath, OpenMode.Read))
         snappyOut.write(orig)
         snappyOut.close()
         return compressedBuf.bytes()
@@ -126,8 +126,8 @@ public class SnappyInputStreamTest {
         chunk2.copyTo(concatenated,0,chunk1.size,chunk2.size)
         let input = SnappyInputStream(ByteBuffer(concatenated))
         let uncompressed = readFully(input)
-        let orig1 = readToEnd(File("alice29.txt", OpenOption.Open(true, false)))
-        let orig2 = readToEnd(File("./paper6", OpenOption.Open(true, false)))
+        let orig1 = readToEnd(File("alice29.txt", OpenMode.Read))
+        let orig2 = readToEnd(File("./paper6", OpenMode.Read))
         @Assert(Int64(Int32(orig1.size) + Int32(orig2.size)), uncompressed.size)
         let uncompressed1 = Array<UInt8>(orig1.size) { _ => 0 }
         let uncompressed2 = Array<UInt8>(orig2.size) { _ => 0 }
@@ -139,7 +139,7 @@ public class SnappyInputStreamTest {
 
     @TestCase
     public func readSnappyCompressResult(): Unit {
-        let orig = readToEnd(File("./alice29.txt", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./alice29.txt", OpenMode.Read))
         let compressed = Snappy.compress(orig)
         let input = SnappyInputStream(ByteBuffer(compressed))
         let uncompressed = readFully(input)

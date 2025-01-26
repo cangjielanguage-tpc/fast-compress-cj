@@ -16,7 +16,7 @@ public class SnappyOutputStreamTest {
     public func test(): Unit {
         let buf = ByteBuffer()
         let sout = SnappyOutputStream(buf)
-        let input = ByteBuffer(readToEnd(File("./alice29.txt", OpenOption.Open(true, false))))
+        let input = ByteBuffer(readToEnd(File("./alice29.txt", OpenMode.Read)))
         let orig = ByteBuffer()
         let tmp = Array<UInt8>(1024) {_ => 0}
         var readBytes = 0
@@ -77,7 +77,7 @@ public class SnappyOutputStreamTest {
 
     @TestCase
     public func smallWrites(): Unit {
-        let orig = readToEnd(File("./alice29.txt", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./alice29.txt", OpenMode.Read))
         let b = ByteBuffer()
         let out = SnappyOutputStream(b)
         for (c in orig) {
@@ -123,7 +123,7 @@ public class SnappyOutputStreamTest {
 
     @TestCase
     public func batchingOfWritesShouldNotAffectCompressedDataSize(): Unit {
-        let orig = readToEnd(File("./alice29.txt", OpenOption.Open(true, false)))
+        let orig = readToEnd(File("./alice29.txt", OpenMode.Read))
         let expectedCompressedData = compressAsChunks(orig, Int64(Int32.Max))
         @Assert(91080, expectedCompressedData.size)
         let chunkSizes = [1, 100, 1023, 1024, 10000]
