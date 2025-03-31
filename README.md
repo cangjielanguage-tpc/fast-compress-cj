@@ -48,6 +48,10 @@ fast-compress-cj 是谷歌开发的快速 C++ 压缩/解压程序 [snappy](https
 
 ### 编译（win/linux）
 
+需要在fast-compress-cj仓根目录下手动创建lib文件夹，步骤1,2的git clone操作和步骤3需要在fast-compress-cj仓根目录进行。
+
+**linux 编译**
+
 1. 编译snappy依赖：
 ```shell
 git clone https://github.com/google/snappy.git
@@ -60,7 +64,7 @@ cmake -DBUILD_SHARED_LIBS=ON ..
 make
 cp ./libsnappy.so ../../lib/libsnappy.so
 cp ./libsnappy.so.1 ../../lib/libsnappy.so.1
-cp ./libsnappy.so.1.2.1 ../../lib/libsnappy.so.1.2.1
+cp ./libsnappy.so.1.1.10 ../../lib/libsnappy.so.1.1.10
 cp ../snappy.h ../../lib/snappy.h
 cp ./snappy-stubs-public.h ../../lib/snappy-stubs-public.h
 ```
@@ -88,6 +92,68 @@ mv ./libnative.so ./lib/libnative.so
 
 4. 编译snappy4cj
 ```shell
+cjpm build
+```
+
+**windows 编译**
+
+下载msys2和mingw64
+
+msys2：https://github.com/msys2/msys2-installer/releases/download/2023-03-18/msys2-x86_64-20230318.exe
+
+mingw64：https://github.com/niXman/mingw-builds-binaries/releases/download/8.5.0-rt_v10-rev0/x86_64-8.5.0-release-posix-seh-rt_v10-rev0.7z
+
+按默认路径安装msys2后，将mingw64解压到msys2的根目录
+
+下载cmake：https://github.com/Kitware/CMake/releases/download/v3.26.3/cmake-3.26.3-windows-x86_64.zip
+
+将cmake解压到D盘
+
+打开C:\msys64目录下的mingw64.exe，仓库路径以D:\fast-compress-cj 为例
+
+1. 编译snappy依赖：
+```shell
+cd /d/fast-compress-cj
+git clone https://github.com/google/snappy.git
+cd snappy
+git checkout 1.1.10
+git submodule update --init --recursive
+mkdir build
+cd build
+"D:\cmake-3.26.3-windows-x86_64\bin\cmake" -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ..
+执行make
+"C:\msys64\mingw64\bin\mingw32-make.exe"
+cp ./libsnappy.dll ../../lib/libsnappy.dll
+cp ../snappy.h ../../lib/snappy.h
+cp ./snappy-stubs-public.h ../../lib/snappy-stubs-public.h
+```
+
+2. 编译shuffle依赖：
+```shell
+cd /d/fast-compress-cj
+git clone https://github.com/kiyo-masui/bitshuffle.git
+cd bitshuffle
+git checkout 0.3.4
+cd lz4
+gcc  -shared -o liblz4.dll lz4.c -O3 -lm
+cd ../src
+gcc -shared -o libbitshuffle.dll bitshuffle_core.c bitshuffle.c iochain.c -I../lz4 -L../lz4 -llz4 -O3 -lm
+cp ./libbitshuffle.dll  ../../lib/libbitshuffle.dll
+cp bitshuffle.h ../../lib/bitshuffle.h
+cp bitshuffle_core.h ../../lib/bitshuffle_core.h
+cd ../lz4
+cp ./liblz4.dll ../../lib/liblz4.dll
+```
+
+3. 编译本地代码依赖：
+```shell
+cd /d/fast-compress-cj
+g++ -shared -o ./lib/libnative.dll ./include/native.cc -L./lib -lsnappy -lbitshuffle -llz4 -I./lib -O3
+```
+
+4. 编译snappy4cj
+```shell
+cmd打开D:\fast-compress-cj
 cjpm build
 ```
 
