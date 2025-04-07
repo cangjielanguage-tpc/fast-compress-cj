@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.59.6-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-91.2%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -48,51 +48,28 @@ fast-compress-cj 是谷歌开发的快速 C++ 压缩/解压程序 [snappy](https
 
 ### 编译（win/linux）
 
-需要在fast-compress-cj仓根目录下手动创建lib文件夹，步骤1,2的git clone操作和步骤3需要在fast-compress-cj仓根目录进行。
+下载snappy，shuffle的git clone操作需要在fast-compress-cj仓根目录进行。
 
 **linux 编译**
 
-1. 编译snappy依赖：
+1. 下载snappy依赖：
 ```shell
 git clone https://github.com/google/snappy.git
 cd snappy
 git checkout 1.1.10
 git submodule update --init --recursive
-mkdir build
-cd build
-cmake -DBUILD_SHARED_LIBS=ON ..
-make
-cp ./libsnappy.so ../../lib/libsnappy.so
-cp ./libsnappy.so.1 ../../lib/libsnappy.so.1
-cp ./libsnappy.so.1.1.10 ../../lib/libsnappy.so.1.1.10
-cp ../snappy.h ../../lib/snappy.h
-cp ./snappy-stubs-public.h ../../lib/snappy-stubs-public.h
 ```
 
-2. 编译shuffle依赖：
+2. 下载shuffle依赖：
 ```shell
 git clone https://github.com/kiyo-masui/bitshuffle.git
 cd bitshuffle
 git checkout 0.3.4
-cd src
-gcc -fPIC -shared -o libbitshuffle.so bitshuffle_core.c bitshuffle.c iochain.c -I../lz4 -O3 -lm
-cp ./libbitshuffle.so  ../../lib/libbitshuffle.so
-cp bitshuffle.h ../../lib/bitshuffle.h
-cp bitshuffle_core.h ../../lib/bitshuffle_core.h
-cd ../lz4
-gcc -fPIC -shared -o liblz4.so lz4.c -O3 -lm
-cp ./liblz4.so ../../lib/liblz4.so
 ```
 
-3. 编译本地代码依赖：
+3. 执行linux编译：
 ```shell
-g++ -shared -o ./libnative.so ./include/native.cc -L./lib -lsnappy -lbitshuffle -l lz4 -I./lib -fPIC
-mv ./libnative.so ./lib/libnative.so
-```
-
-4. 编译snappy4cj
-```shell
-cjpm build
+./build_linux.sh
 ```
 
 **windows 编译**
@@ -109,52 +86,24 @@ mingw64：https://github.com/niXman/mingw-builds-binaries/releases/download/8.5.
 
 将cmake解压到D盘
 
-打开C:\msys64目录下的mingw64.exe，仓库路径以D:\fast-compress-cj 为例
-
-1. 编译snappy依赖：
+1. 下载snappy依赖：
 ```shell
-cd /d/fast-compress-cj
 git clone https://github.com/google/snappy.git
 cd snappy
 git checkout 1.1.10
 git submodule update --init --recursive
-mkdir build
-cd build
-"D:\cmake-3.26.3-windows-x86_64\bin\cmake" -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release -G "MinGW Makefiles" ..
-执行make
-"C:\msys64\mingw64\bin\mingw32-make.exe"
-cp ./libsnappy.dll ../../lib/libsnappy.dll
-cp ../snappy.h ../../lib/snappy.h
-cp ./snappy-stubs-public.h ../../lib/snappy-stubs-public.h
 ```
 
-2. 编译shuffle依赖：
+2. 下载shuffle依赖：
 ```shell
-cd /d/fast-compress-cj
 git clone https://github.com/kiyo-masui/bitshuffle.git
 cd bitshuffle
 git checkout 0.3.4
-cd lz4
-gcc  -shared -o liblz4.dll lz4.c -O3 -lm
-cd ../src
-gcc -shared -o libbitshuffle.dll bitshuffle_core.c bitshuffle.c iochain.c -I../lz4 -L../lz4 -llz4 -O3 -lm
-cp ./libbitshuffle.dll  ../../lib/libbitshuffle.dll
-cp bitshuffle.h ../../lib/bitshuffle.h
-cp bitshuffle_core.h ../../lib/bitshuffle_core.h
-cd ../lz4
-cp ./liblz4.dll ../../lib/liblz4.dll
 ```
 
-3. 编译本地代码依赖：
+3. 执行windows编译：
 ```shell
-cd /d/fast-compress-cj
-g++ -shared -o ./lib/libnative.dll ./include/native.cc -L./lib -lsnappy -lbitshuffle -llz4 -I./lib -O3
-```
-
-4. 编译snappy4cj
-```shell
-cmd打开D:\fast-compress-cj
-cjpm build
+build_win.bat
 ```
 
 ### 功能示例
@@ -303,7 +252,7 @@ public class Example03 {
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.58.3
+    Cangjie Version: 0.59.6
     snappy 1.1.10
     bitshuffle 0.3.4
 
