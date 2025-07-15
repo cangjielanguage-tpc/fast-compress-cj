@@ -1,11 +1,11 @@
 [dependencies]
-  charset4cj = {branch = "v0.0.1.B005", git = "https://gitcode.com/Cangjie-TPC/charset4cj.git", version = "0.0.1"}
+  charset4cj = {branch = "v1.0.0", git = "https://gitcode.com/Cangjie-TPC/charset4cj.git"}
 
 [ffi.c]
   native = {path = "./lib/"}
 
 [package]
-  cjc-version = "0.60.5"
+  cjc-version = "1.0.0"
   compile-option = "-O2"
   description = "nothing here"
   link-option = ""
@@ -14,5 +14,5 @@
   override-compile-option = ""
   src-dir = ""
   target-dir = ""
-  version = "1.0.2"
+  version = "1.0.3"
   package-configuration = {}
