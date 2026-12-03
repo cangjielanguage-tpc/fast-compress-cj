@@ -1,8 +1,8 @@
-// DEPENDENCE: ./resource/alice29.txt
-// DEPENDENCE: ./resource/testdata/calgary/paper6
-// EXEC: export cjHeapSize=8GB
+// DEPENDENCE: ../resource/alice29.txt
+// DEPENDENCE: ../resource/testdata/calgary/paper6
+// DEPENDENCE: ./run_main.py
 // EXEC: cjc %import-path %L %l %f --test
-// EXEC: ./main
+// EXEC: python run_main.py 8GB || python3 run_main.py 8GB
 
 import std.unittest.*
 import std.unittest.testmacro.*
