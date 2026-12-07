@@ -1,5 +1,6 @@
-// EXEC: cjc %import-path %L %l %f --test 
-// EXEC: export cjHeapSize=2gb; ./main
+// DEPENDENCE: ./run_main.py
+// EXEC: cjc %import-path %L %l %f --test
+// EXEC: python run_main.py 2gb || python3 run_main.py 2gb
 
 import std.unittest.*
 import std.unittest.testmacro.*
